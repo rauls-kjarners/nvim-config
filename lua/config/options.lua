@@ -5,11 +5,8 @@
 -- Python LSP selection (pyright + ruff via lang.python extra)
 vim.g.lazyvim_python_lsp = "pyright"
 
--- Persistent undo (required for undotree cross-session history)
-vim.o.undofile = true
+-- Persistent undo lives in the data dir, not Neovim's default stdpath("state"); existing history is there
 vim.o.undodir = vim.fn.stdpath("data") .. "/undo"
-
-vim.o.wrap = false
 
 -- Disable whole line highlight (reduces noise and fixes color conflict with ColorColumn)
 vim.o.cursorline = false

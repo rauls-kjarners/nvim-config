@@ -8,6 +8,7 @@ local exclude = {
     "build/",
     ".next/",
     ".DS_Store",
+    "var/",
 }
 
 ---@type LazySpec
