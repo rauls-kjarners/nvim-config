@@ -40,7 +40,11 @@ Host-specific paths are overridable via environment:
 - `init.lua` - Entry point
 - `lazyvim.json` - LazyVim configuration
 - `lua/config/` - Options, keymaps, autocmds, lazy.nvim bootstrap
-- `lua/plugins/` - Custom plugin additions and LazyVim overrides
+- `lua/plugins/` - Custom plugin additions and LazyVim overrides, one file per language or plugin/concern:
+  - `lang/` - Language support (LSP, DAP, tests, linters, parsers)
+  - `editor/` - Navigation, refactoring, picker, editing tools
+  - `ui/` - Theme, statusline, diagnostics display
+  - `ai/` - AI assistant integrations
 - `after/ftplugin/` - Filetype-specific settings
 - `tests/` - Headless smoke test
 

@@ -1,7 +1,5 @@
 ---@type LazySpec
 return {
-    { "akinsho/bufferline.nvim", enabled = false },
-
     -- Disable LSP inlay hints globally and disable default virtual text
     {
         "neovim/nvim-lspconfig",

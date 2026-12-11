@@ -3,6 +3,7 @@
 -- treesj: split/join blocks (one-liner ↔ multi-line)
 -- substitute.nvim: `s` operator — replace motion target with yanked text
 -- sibling-swap.nvim: swap function arguments and array elements
+-- ssr.nvim: structural search/replace (PhpStorm structural search equivalent)
 --
 -- NOTE: LazyVim maps `s` to flash.nvim by default.
 -- We remove flash's `s`/`S` keys here and give them to substitute.nvim.
@@ -138,6 +139,21 @@ return {
         opts = {
             spec = {
                 { "<leader>r", group = "Refactor" },
+            },
+        },
+    },
+
+    -- Structural search/replace (treesitter-aware, language-level patterns)
+    {
+        "cshuaimin/ssr.nvim",
+        keys = {
+            {
+                "<leader>rT",
+                function()
+                    require("ssr").open()
+                end,
+                mode = { "n", "x" },
+                desc = "Refactor: structural search & replace",
             },
         },
     },

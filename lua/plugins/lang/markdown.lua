@@ -16,4 +16,15 @@ return {
             enabled = false, -- Disabled by default, toggle manually
         },
     },
+    {
+        "mfussenegger/nvim-lint",
+        opts = {
+            linters = {
+                ["markdownlint-cli2"] = {
+                    args = { "-" },
+                    cwd = vim.fn.expand("~"),
+                },
+            },
+        },
+    },
 }

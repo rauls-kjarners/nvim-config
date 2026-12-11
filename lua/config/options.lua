@@ -20,5 +20,5 @@ vim.o.showtabline = 0
 -- Disable swap files (prevents annoying "Swap file already exists" prompts)
 vim.o.swapfile = false
 
--- Per-project .nvim.lua overrides (see dap-php.lua path mappings)
+-- Per-project .nvim.lua overrides (see Xdebug path mappings in plugins/lang/php.lua)
 vim.o.exrc = true

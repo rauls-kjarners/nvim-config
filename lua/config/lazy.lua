@@ -64,7 +64,10 @@ require("lazy").setup({
         -- rest extra dropped: kulala.nvim moved to a new org, LazyVim still points at the dead repo
 
         -- import/override plugins
-        { import = "plugins" },
+        { import = "plugins.lang" },
+        { import = "plugins.editor" },
+        { import = "plugins.ui" },
+        { import = "plugins.ai" },
     },
     defaults = {
         -- Custom plugins must declare a trigger (event/cmd/keys/ft) or set lazy = false.

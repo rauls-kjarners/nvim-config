@@ -1,4 +1,3 @@
--- Quality of life plugins
 -- mini.move: move lines/selections; arrow keys avoid <A-jkl;> conflict with zellij pane nav
 
 ---@type LazySpec

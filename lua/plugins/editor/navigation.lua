@@ -1,5 +1,6 @@
 -- Navigation enhancements
 -- glance.nvim: peek definitions/references without leaving current position
+-- trouble.nvim: call hierarchy (incoming/outgoing calls)
 
 ---@type LazySpec
 return {
@@ -14,5 +15,15 @@ return {
             { "gpi", "<cmd>Glance implementations<cr>", desc = "Peek: implementations" },
         },
         opts = {},
+    },
+
+    -- Call hierarchy via trouble.nvim (PhpStorm's "Call Hierarchy" tool window)
+    {
+        "folke/trouble.nvim",
+        optional = true,
+        keys = {
+            { "<leader>ci", "<cmd>Trouble lsp_incoming_calls toggle<cr>", desc = "Incoming calls" },
+            { "<leader>cO", "<cmd>Trouble lsp_outgoing_calls toggle<cr>", desc = "Outgoing calls" },
+        },
     },
 }
