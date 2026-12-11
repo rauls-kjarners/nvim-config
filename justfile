@@ -1,4 +1,3 @@
-export XDG_DATA_HOME := env("XDG_DATA_HOME", home_directory() / ".local/share")
 export VIMRUNTIME := `nvim --clean --headless +'lua io.write(vim.env.VIMRUNTIME)' +qa`
 
 default: check

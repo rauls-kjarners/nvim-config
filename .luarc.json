@@ -7,17 +7,17 @@
   "workspace.library": [
     "$VIMRUNTIME",
     "${3rd}/luv/library",
-    "$XDG_DATA_HOME/nvim/lazy/lazy.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/LazyVim",
-    "$XDG_DATA_HOME/nvim/lazy/snacks.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/nvim-dap",
-    "$XDG_DATA_HOME/nvim/lazy/neotest",
-    "$XDG_DATA_HOME/nvim/lazy/neotest-phpunit",
-    "$XDG_DATA_HOME/nvim/lazy/obsidian.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/refactoring.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/sibling-swap.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/ssr.nvim",
-    "$XDG_DATA_HOME/nvim/lazy/substitute.nvim"
+    "$HOME/.local/share/nvim/lazy/lazy.nvim",
+    "$HOME/.local/share/nvim/lazy/LazyVim",
+    "$HOME/.local/share/nvim/lazy/snacks.nvim",
+    "$HOME/.local/share/nvim/lazy/nvim-dap",
+    "$HOME/.local/share/nvim/lazy/neotest",
+    "$HOME/.local/share/nvim/lazy/neotest-phpunit",
+    "$HOME/.local/share/nvim/lazy/obsidian.nvim",
+    "$HOME/.local/share/nvim/lazy/refactoring.nvim",
+    "$HOME/.local/share/nvim/lazy/sibling-swap.nvim",
+    "$HOME/.local/share/nvim/lazy/ssr.nvim",
+    "$HOME/.local/share/nvim/lazy/substitute.nvim"
   ],
   "diagnostics.groupSeverity": {
     "ambiguity": "Error",

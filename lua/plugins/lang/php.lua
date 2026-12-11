@@ -92,7 +92,7 @@ return {
         end,
     },
 
-    -- 4. Stop Mason from installing disabled PHP tools
+    -- 4. Mason: skip disabled PHP tools, add the Xdebug adapter
     {
         "mason-org/mason.nvim",
         opts = function(_, opts)
@@ -102,6 +102,7 @@ return {
                 return name ~= "php-cs-fixer" and name ~= "phpcbf" and name ~= "phpcs"
             end
             opts.ensure_installed = vim.tbl_filter(keep, opts.ensure_installed or {})
+            table.insert(opts.ensure_installed, "php-debug-adapter")
             return opts
         end,
     },
@@ -109,10 +110,6 @@ return {
     -- 5. Xdebug: LazyVim's dap.core + lang.php extras register `php-debug-adapter`
     -- (Mason) as dap.adapters.php. Path mappings default to /var/www → workspace
     -- root (common Docker setup); override per-project in a trusted .nvim.lua (exrc).
-    {
-        "mason-org/mason.nvim",
-        opts = { ensure_installed = { "php-debug-adapter" } },
-    },
     {
         "mfussenegger/nvim-dap",
         optional = true,
