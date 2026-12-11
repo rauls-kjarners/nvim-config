@@ -7,6 +7,7 @@
 --   Separate pane: run `claude --ide` in any tmux/zellij/ghostty pane;
 --                  discovers nvim via lockfile at ~/.claude/ide/[port].lock
 
+---@type LazySpec
 return {
     {
         "coder/claudecode.nvim",

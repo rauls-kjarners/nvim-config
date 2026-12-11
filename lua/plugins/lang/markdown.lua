@@ -1,3 +1,4 @@
+---@type LazySpec
 return {
     {
         "neovim/nvim-lspconfig",
@@ -13,6 +14,17 @@ return {
         ft = { "markdown" },
         opts = {
             enabled = false, -- Disabled by default, toggle manually
+        },
+    },
+    {
+        "mfussenegger/nvim-lint",
+        opts = {
+            linters = {
+                ["markdownlint-cli2"] = {
+                    args = { "-" },
+                    cwd = vim.fn.expand("~"),
+                },
+            },
         },
     },
 }

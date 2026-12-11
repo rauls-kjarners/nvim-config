@@ -1,3 +1,4 @@
+---@type LazySpec
 return {
     {
         "rauls-kjarners/omp.nvim",

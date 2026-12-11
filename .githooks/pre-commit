@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Checks the staged tree: unstaged and untracked changes are stashed for the duration.
+set -euo pipefail
+
+before=$(git stash list | wc -l)
+git stash push --keep-index --include-untracked --quiet --message pre-commit
+if [[ $(git stash list | wc -l) -gt $before ]]; then
+    trap 'git stash pop --quiet' EXIT
+fi
+
+just check

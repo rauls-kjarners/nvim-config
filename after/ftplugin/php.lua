@@ -41,7 +41,9 @@ map("n", "<leader>cM", function()
     -- Swap to new file and destroy the old deleted buffer
     local old_buf = vim.api.nvim_get_current_buf()
     vim.cmd.edit(target)
-    pcall(vim.api.nvim_buf_delete, old_buf, { force = true })
+    if vim.api.nvim_buf_is_valid(old_buf) then
+        vim.api.nvim_buf_delete(old_buf, { force = true })
+    end
 
     -- Clear lingering input message and reload updated imports
     vim.api.nvim_echo({}, false, {})

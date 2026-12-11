@@ -6,16 +6,19 @@
 vim.g.lazyvim_python_lsp = "pyright"
 
 -- Persistent undo (required for undotree cross-session history)
-vim.opt.undofile = true
-vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
+vim.o.undofile = true
+vim.o.undodir = vim.fn.stdpath("data") .. "/undo"
 
-vim.opt.wrap = false
+vim.o.wrap = false
 
 -- Disable whole line highlight (reduces noise and fixes color conflict with ColorColumn)
-vim.opt.cursorline = false
+vim.o.cursorline = false
 
 -- Hide the tab/buffer line at the top
-vim.opt.showtabline = 0
+vim.o.showtabline = 0
 
 -- Disable swap files (prevents annoying "Swap file already exists" prompts)
-vim.opt.swapfile = false
+vim.o.swapfile = false
+
+-- Per-project .nvim.lua overrides (see Xdebug path mappings in plugins/lang/php.lua)
+vim.o.exrc = true
