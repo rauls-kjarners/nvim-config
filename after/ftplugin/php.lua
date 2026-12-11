@@ -46,7 +46,7 @@ map("n", "<leader>cM", function()
     -- Clear lingering input message and reload updated imports
     vim.api.nvim_echo({}, false, {})
     vim.cmd.checktime()
-end, { desc = "Phpactor: Move Class", buffer = true })
+end, { desc = "Phpactor: Move Class", buf = 0 })
 
 -- No format-on-save for PHP: php-cs-fixer runs over the whole tree before commit,
 -- and intelephense would reindent entire files on every write.

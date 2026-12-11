@@ -7,17 +7,6 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
--- Aggressive Auto-Reload: Check for file changes on idle or buffer enter
-vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI", "FocusGained", "BufEnter" }, {
-    group = vim.api.nvim_create_augroup("custom_auto_reload", { clear = true }),
-    desc = "Aggressively check for file changes outside of Neovim",
-    callback = function()
-        if vim.o.buftype ~= "nofile" then
-            vim.cmd("checktime")
-        end
-    end,
-})
-
 -- Safe Auto-Save: Saves only on focus loss or buffer switch
 vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
     desc = "Auto Save on focus lost and buffer leave",

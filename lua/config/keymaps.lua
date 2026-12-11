@@ -13,6 +13,15 @@ map({ "n", "v", "o" }, ";", "l", { desc = "Move Right" })
 -- Re-map repeat search
 map({ "n", "v", "o" }, "'", ";", { desc = "Repeat Search" })
 
+-- <C-l> is taken by window nav, so <Esc> also clears multicursors (Neovim's default <C-l> does that)
+local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<esc>", function()
+    vim.cmd("noh")
+    LazyVim.cmp.actions.snippet_stop()
+    vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+    return "<esc>"
+end, { expr = true, desc = "Escape, Clear hlsearch and Multicursors" })
+
 -- Window navigation
 map("n", "<C-j>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-k>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
@@ -34,9 +43,9 @@ vim.api.nvim_create_autocmd("TermOpen", {
         if vim.b.snacks_terminal then
             return
         end
-        vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>h", { buffer = 0, desc = "Go to Left Window" })
-        vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>j", { buffer = 0, desc = "Go to Lower Window" })
-        vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>k", { buffer = 0, desc = "Go to Upper Window" })
-        vim.keymap.set("t", "<C-;>", "<C-\\><C-n><C-w>l", { buffer = 0, desc = "Go to Right Window" })
+        vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>h", { buf = 0, desc = "Go to Left Window" })
+        vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>j", { buf = 0, desc = "Go to Lower Window" })
+        vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>k", { buf = 0, desc = "Go to Upper Window" })
+        vim.keymap.set("t", "<C-;>", "<C-\\><C-n><C-w>l", { buf = 0, desc = "Go to Right Window" })
     end,
 })

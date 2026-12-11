@@ -1,7 +1,7 @@
 # Neovim Configuration 🌙
 
 [![CI](https://github.com/rauls-kjarners/nvim-config/actions/workflows/ci.yml/badge.svg)](https://github.com/rauls-kjarners/nvim-config/actions/workflows/ci.yml)
-[![Neovim](https://img.shields.io/badge/Neovim-0.12+-blueviolet.svg)](https://neovim.io/)
+[![Neovim](https://img.shields.io/badge/Neovim-0.13+-blueviolet.svg)](https://neovim.io/)
 
 Modern, strict, highly-extensible Neovim configuration built around [LazyVim](https://www.lazyvim.org/).
 
@@ -9,7 +9,7 @@ This repository contains purely editor configuration and UI logic. It is strictl
 
 ## 🚀 Installation
 
-Requires Neovim (>= **0.12.0**) installed
+Requires Neovim (>= **0.13.0**) installed
 
 ```bash
 # Backup existing config (if any)
