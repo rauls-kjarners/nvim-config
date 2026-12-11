@@ -1,5 +1,6 @@
 -- Call hierarchy via trouble.nvim (incoming/outgoing calls)
 
+---@type LazySpec
 return {
 
     -- Call hierarchy via trouble.nvim (PhpStorm's "Call Hierarchy" tool window)

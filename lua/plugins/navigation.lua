@@ -1,6 +1,7 @@
 -- Navigation enhancements
 -- glance.nvim: peek definitions/references without leaving current position
 
+---@type LazySpec
 return {
     -- Peek definitions, references, implementations in a floating window
     {

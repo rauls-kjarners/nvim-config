@@ -1,58 +1,44 @@
--- php-lsp (primary) or intelephense (fallback) + phpactor (refactorings only)
+-- php-lsp (primary) or intelephense (fallback); phpactor CLI only (after/ftplugin/php.lua)
 
+---@type LazySpec
 return {
-    -- 1. LSP: php-lsp (primary), intelephense (fallback) + phpactor (refactorings, no diagnostics)
+    -- 1. LSP: php-lsp (primary), intelephense (fallback)
     {
         "neovim/nvim-lspconfig",
         opts = function(_, opts)
-            local has_phplsp = vim.fn.exepath("php-lsp") ~= ""
-
             opts.servers = opts.servers or {}
             -- Explicitly disable LazyVim's default phpactor to stop Mason auto-install
             opts.servers.phpactor = { enabled = false }
 
-            if has_phplsp then
+            if vim.fn.executable("php-lsp") == 1 then
                 -- Disable the LazyVim default intelephense
                 opts.servers.intelephense = { enabled = false }
-
-                opts.servers["php-lsp"] = {
-                    cmd = { "php-lsp" },
-                    filetypes = { "php" },
-                    root_dir = require("lspconfig.util").root_pattern("composer.json", ".git"),
-                    autostart = true,
-                }
-                opts.setup = opts.setup or {}
-                opts.setup["php-lsp"] = function(_, server_opts)
-                    local configs = require("lspconfig.configs")
-                    if not configs["php-lsp"] then
-                        configs["php-lsp"] = { default_config = server_opts }
-                    end
-                    require("lspconfig")["php-lsp"].setup(server_opts)
-                    return true
-                end
+                -- Config ships with nvim-lspconfig (lsp/php_lsp.lua); not a Mason package
+                opts.servers.php_lsp = { mason = false }
             else
                 -- intelephense: fallback if php-lsp is not present
-                opts.servers.intelephense = opts.servers.intelephense or {}
-                opts.servers.intelephense.enabled = true
-                opts.servers.intelephense.settings = {
-                    intelephense = {
-                        environment = {
-                            phpVersion = "8.4",
-                            includePaths = {
-                                "vendor/rector/rector/vendor/rector",
-                                "var/cache/dev/Symfony/Config",
+                opts.servers.intelephense = {
+                    enabled = true,
+                    settings = {
+                        intelephense = {
+                            environment = {
+                                phpVersion = "8.4",
+                                includePaths = {
+                                    "vendor/rector/rector/vendor/rector",
+                                    "var/cache/dev/Symfony/Config",
+                                },
                             },
-                        },
-                        files = {
-                            exclude = {
-                                "**/.git",
-                                "**/node_modules",
-                                "**/vendor/**/{Tests,tests}",
-                                "**/.history",
-                                "**/vendor/**/vendor",
-                                "**/var",
-                                "**/build",
-                                "**/public/bundles",
+                            files = {
+                                exclude = {
+                                    "**/.git",
+                                    "**/node_modules",
+                                    "**/vendor/**/{Tests,tests}",
+                                    "**/.history",
+                                    "**/vendor/**/vendor",
+                                    "**/var",
+                                    "**/build",
+                                    "**/public/bundles",
+                                },
                             },
                         },
                     },
@@ -68,8 +54,8 @@ return {
                         return
                     end
                     -- Disable pull diagnostics for php-lsp to prevent duplicate push/pull diagnostics
-                    if client.name == "php-lsp" then
-                        client.server_capabilities.diagnosticProvider = false
+                    if client.name == "php_lsp" then
+                        client.server_capabilities.diagnosticProvider = nil
                     end
                     -- intelephense advertises formatting as false yet serves the request;
                     -- force it on so <leader>cf can format PHP on demand. Format-on-save
@@ -109,10 +95,12 @@ return {
     {
         "mason-org/mason.nvim",
         opts = function(_, opts)
-            opts.ensure_installed = opts.ensure_installed or {}
-            opts.ensure_installed = vim.tbl_filter(function(name)
+            ---@param name string
+            ---@return boolean
+            local function keep(name)
                 return name ~= "php-cs-fixer" and name ~= "phpcbf" and name ~= "phpcs"
-            end, opts.ensure_installed)
+            end
+            opts.ensure_installed = vim.tbl_filter(keep, opts.ensure_installed or {})
             return opts
         end,
     },

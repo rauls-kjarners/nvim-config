@@ -1,6 +1,7 @@
 -- Project-wide search and replace
 -- ssr.nvim: structural search/replace (PhpStorm structural search equivalent)
 
+---@type LazySpec
 return {
 
     -- Structural search/replace (treesitter-aware, language-level patterns)

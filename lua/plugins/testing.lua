@@ -1,6 +1,7 @@
 -- Testing: neotest with PHPUnit adapter
 -- Extends LazyVim's test.core extra (which provides neotest + UI keymaps)
 
+---@type LazySpec
 return {
     {
         "nvim-neotest/neotest",
@@ -9,24 +10,17 @@ return {
         },
         keys = {
             {
-                "<leader>tF",
-                function()
-                    require("neotest").run.run({ status = "failed" })
-                end,
-                desc = "Run Failed Tests (Neotest)",
-            },
-            {
                 "<leader>tp",
                 function()
-                    vim.ui.input(
-                        { prompt = "Number of paratest processes: ", default = tostring(vim.g.paratest_processes or 6) },
-                        function(input)
-                            if input and tonumber(input) then
-                                vim.g.paratest_processes = tonumber(input)
-                                vim.notify("Paratest processes set to " .. input)
-                            end
+                    vim.ui.input({
+                        prompt = "Number of paratest processes: ",
+                        default = tostring(vim.g.paratest_processes or 6),
+                    }, function(input)
+                        if input and tonumber(input) then
+                            vim.g.paratest_processes = tonumber(input)
+                            vim.notify("Paratest processes set to " .. input)
                         end
-                    )
+                    end)
                 end,
                 desc = "Set Paratest Processes",
             },
@@ -42,7 +36,9 @@ return {
             vim.list_extend(opts.adapters, {
                 require("neotest-phpunit")({
                     phpunit_cmd = function()
-                        return vim.fn.expand("~/.local/bin/neotest-remote")
+                        local cmd = vim.env.NEOTEST_PHPUNIT_CMD
+                            or vim.fn.expand("~/.local/bin/neotest-remote")
+                        return vim.fn.executable(cmd) == 1 and cmd or "vendor/bin/phpunit"
                     end,
                     env = function()
                         return {

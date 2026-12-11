@@ -1,6 +1,7 @@
 -- XML Language tooling (LSP + Treesitter + Formatter)
 -- Focused on Doctrine mappings and Symfony XML configs
 
+---@type LazySpec
 return {
     -- Treesitter parser
     {

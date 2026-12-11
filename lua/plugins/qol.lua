@@ -1,9 +1,11 @@
 -- Quality of life plugins
 -- mini.move: move lines/selections; arrow keys avoid <A-jkl;> conflict with zellij pane nav
 
+---@type LazySpec
 return {
     {
         "nvim-mini/mini.move",
+        event = "VeryLazy",
         opts = {
             mappings = {
                 left = "<A-Left>",

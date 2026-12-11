@@ -3,11 +3,11 @@
 -- vim-dadbod-ui: visual schema browser + query runner
 -- vim-dadbod-completion: table/column name completion in SQL buffers
 
+---@type LazySpec
 return {
     {
         "tpope/vim-dadbod",
         cmd = "DB",
-        lazy = true,
     },
 
     {
@@ -26,10 +26,7 @@ return {
             vim.api.nvim_create_autocmd("FileType", {
                 pattern = { "dbui" },
                 callback = function()
-                    vim.keymap.set("n", "<C-j>", "<C-w>h", { desc = "Go to Left Window", remap = true, buf = 0 })
-                    vim.keymap.set("n", "<C-k>", "<C-w>j", { desc = "Go to Lower Window", remap = true, buf = 0 })
-                    vim.keymap.set("n", "<C-l>", "<C-w>k", { desc = "Go to Upper Window", remap = true, buf = 0 })
-                    vim.keymap.set("n", "<C-;>", "<C-w>l", { desc = "Go to Right Window", remap = true, buf = 0 })
+                    require("config.nav").map_normal(0)
                 end,
             })
         end,

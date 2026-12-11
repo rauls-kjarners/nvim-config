@@ -1,0 +1,41 @@
+name: Setup toolchain
+description: Node, Neovim, just, StyLua and lua-language-server at pinned, checksum-verified versions
+
+inputs:
+  nvim:
+    description: Neovim version
+    default: v0.13.0
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: "lts/*"
+    - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
+      with:
+        neovim: true
+        version: ${{ inputs.nvim }}
+    - name: Install just, StyLua, lua-language-server
+      shell: bash
+      env:
+        JUST_URL: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
+        JUST_SHA256: 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
+        STYLUA_URL: https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-linux-x86_64.zip
+        STYLUA_SHA256: a485f72bbfa22e4642e77a84b5edc2611a5cab7477b34e2e709dd8f78e919895
+        LUALS_URL: https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-x64.tar.gz
+        LUALS_SHA256: 93ad326b10f6c00911dd8c450fa098332dbd8f9f45d1052f5636a2d54479b947
+      run: |
+        fetch() {
+          curl -fsSL "$1" -o "$3"
+          echo "$2  $3" | sha256sum -c -
+        }
+        mkdir -p "$HOME/bin" "$HOME/luals"
+        fetch "$JUST_URL" "$JUST_SHA256" /tmp/just.tar.gz
+        tar xzf /tmp/just.tar.gz -C "$HOME/bin" just
+        fetch "$STYLUA_URL" "$STYLUA_SHA256" /tmp/stylua.zip
+        unzip -o /tmp/stylua.zip -d "$HOME/bin"
+        fetch "$LUALS_URL" "$LUALS_SHA256" /tmp/luals.tar.gz
+        tar xzf /tmp/luals.tar.gz -C "$HOME/luals"
+        echo "$HOME/bin" >> "$GITHUB_PATH"
+        echo "$HOME/luals/bin" >> "$GITHUB_PATH"

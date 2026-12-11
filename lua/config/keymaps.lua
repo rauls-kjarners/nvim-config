@@ -23,10 +23,7 @@ map("n", "<esc>", function()
 end, { expr = true, desc = "Escape, Clear hlsearch and Multicursors" })
 
 -- Window navigation
-map("n", "<C-j>", "<C-w>h", { desc = "Go to Left Window", remap = true })
-map("n", "<C-k>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
-map("n", "<C-l>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-map("n", "<C-;>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+require("config.nav").map_normal()
 
 -- Buffer navigation (<S-l>=prev, <S-k>=next; replaces LazyVim defaults <S-h>/<S-l>)
 pcall(vim.keymap.del, "n", "<S-h>")
@@ -43,9 +40,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
         if vim.b.snacks_terminal then
             return
         end
-        vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>h", { buf = 0, desc = "Go to Left Window" })
-        vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>j", { buf = 0, desc = "Go to Lower Window" })
-        vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>k", { buf = 0, desc = "Go to Upper Window" })
-        vim.keymap.set("t", "<C-;>", "<C-\\><C-n><C-w>l", { buf = 0, desc = "Go to Right Window" })
+        require("config.nav").map_terminal(0)
     end,
 })

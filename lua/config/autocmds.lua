@@ -12,7 +12,12 @@ vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
     desc = "Auto Save on focus lost and buffer leave",
     callback = function()
         -- Only save if the buffer has been modified, isn't read-only, and is a real file
-        if vim.bo.modified and not vim.bo.readonly and vim.fn.expand("%") ~= "" and vim.bo.buftype == "" then
+        if
+            vim.bo.modified
+            and not vim.bo.readonly
+            and vim.fn.expand("%") ~= ""
+            and vim.bo.buftype == ""
+        then
             vim.cmd("silent! update")
         end
     end,

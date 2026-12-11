@@ -8,6 +8,7 @@
 -- We remove flash's `s`/`S` keys here and give them to substitute.nvim.
 -- Flash is still available via `<leader>s` patterns and `f`/`t` motions.
 
+---@type LazySpec
 return {
     -- Remove flash.nvim's s/S keymaps to free them for substitute.nvim
     {

@@ -1,10 +1,10 @@
-local vault = vim.fn.resolve(vim.fn.expand("~/OneDrive/vaults/main"))
+local vault = vim.fn.resolve(vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/OneDrive/vaults/main"))
 
+---@type LazySpec
 return {
     {
         "obsidian-nvim/obsidian.nvim",
         version = "*",
-        lazy = true,
         event = {
             "BufReadPre " .. vault .. "/*.md",
             "BufNewFile " .. vault .. "/*.md",

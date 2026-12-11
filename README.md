@@ -24,19 +24,40 @@ nvim
 
 ## 📦 Dependencies
 
-To keep this configuration portable, system-level dependencies and LSPs are intentionally **not** managed here. Ensure the host system (or Nix flake) provides:
+LSP servers, formatters, linters and the PHP debug adapter are installed by Mason. The host provides:
 
-- **Core:** `git`, `ripgrep`, `fd`, `lazygit`
+- **Core:** `git`, `ripgrep`, `fd`, `lazygit`, `node`
 - **Compilers:** `gcc` / `make` (for tree-sitter parsers)
-- **Formatters/Linters:** Provided by host environment or Mason
+- **Optional:** `php-lsp` on `PATH` (preferred over intelephense when present)
+
+Host-specific paths are overridable via environment:
+
+- `OBSIDIAN_VAULT` - Obsidian vault (default `~/OneDrive/vaults/main`; plugin loads only for files in it or on `:Obsidian`)
+- `NEOTEST_PHPUNIT_CMD` - PHPUnit runner (default `~/.local/bin/neotest-remote`, else `vendor/bin/phpunit`)
 
 ## 📂 Structure
 
 - `init.lua` - Entry point
 - `lazyvim.json` - LazyVim configuration
+- `lua/config/` - Options, keymaps, autocmds, lazy.nvim bootstrap
 - `lua/plugins/` - Custom plugin additions and LazyVim overrides
+- `after/ftplugin/` - Filetype-specific settings
+- `tests/` - Headless smoke test
+
+## 🧪 Development
+
+Requires [`just`](https://github.com/casey/just), `stylua` and `lua-language-server`.
+
+```bash
+just check   # fmt-check + strict typecheck + headless smoke test (same as CI)
+just fmt     # format with StyLua
+just hooks   # run `just check` as a pre-commit hook
+```
+
+CI boots the plugin set pinned in `lazy-lock.json`; a weekly workflow opens a PR with plugin updates once the smoke test passes.
 
 ## 💡 Philosophy
 
-- **Separation of Concerns:** Editor UI logic lives here. System binaries and LSP servers are managed by Nix.
-- **Lazy by Default:** Fast startup times via aggressive lazy-loading.
+- **Portable:** No host-specific paths without an override and a guard.
+- **Lazy by Default:** Every custom plugin declares a load trigger.
+- **Strict:** Type-checked against Neovim runtime and plugin annotations; every change boots headless in CI.
