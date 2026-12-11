@@ -50,7 +50,7 @@ Host-specific paths are overridable via environment:
 
 ## 🧪 Development
 
-Requires [`just`](https://github.com/casey/just), `stylua` and `lua-language-server`.
+Requires [`mise`](https://mise.jdx.dev): `mise install` provides `just`, `stylua` and `lua-language-server` at the versions and checksums in `mise.lock`.
 
 ```bash
 just check   # fmt-check + strict typecheck + headless smoke test (same as CI)
@@ -58,7 +58,7 @@ just fmt     # format with StyLua
 just hooks   # run `just check` as a pre-commit hook
 ```
 
-CI boots the plugin set pinned in `lazy-lock.json`; a weekly workflow opens a PR with plugin updates once the smoke test passes.
+CI boots the plugin set pinned in `lazy-lock.json`; a weekly workflow opens a PR with plugin updates once the smoke test passes. Renovate keeps GitHub Actions and the mise toolchain (with `mise.lock` checksums) up to date.
 
 ## 💡 Philosophy
 
