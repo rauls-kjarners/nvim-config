@@ -24,6 +24,7 @@ return {
 
             -- Re-assert window navigation to prevent DBUI from hijacking <C-j> and <C-k>
             vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("user_dbui_nav", { clear = true }),
                 pattern = { "dbui" },
                 callback = function()
                     require("config.nav").map_normal(0)

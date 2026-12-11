@@ -7,8 +7,11 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
+local augroup = vim.api.nvim_create_augroup("user_autocmds", { clear = true })
+
 -- Safe Auto-Save: Saves only on focus loss or buffer switch
 vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
+    group = augroup,
     desc = "Auto Save on focus lost and buffer leave",
     callback = function()
         -- Only save if the buffer has been modified, isn't read-only, and is a real file
@@ -45,5 +48,6 @@ apply_contrast_fixes()
 
 -- And apply whenever the theme changes dynamically
 vim.api.nvim_create_autocmd("ColorScheme", {
+    group = augroup,
     callback = apply_contrast_fixes,
 })
