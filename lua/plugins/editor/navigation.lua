@@ -1,6 +1,6 @@
 -- Navigation enhancements
 -- glance.nvim: peek definitions/references without leaving current position
--- trouble.nvim: call hierarchy (incoming/outgoing calls)
+-- trouble.nvim: call hierarchy (incoming/outgoing calls, PhpStorm's "Call Hierarchy")
 
 ---@type LazySpec
 return {
@@ -17,7 +17,6 @@ return {
         opts = {},
     },
 
-    -- Call hierarchy via trouble.nvim (PhpStorm's "Call Hierarchy" tool window)
     {
         "folke/trouble.nvim",
         optional = true,

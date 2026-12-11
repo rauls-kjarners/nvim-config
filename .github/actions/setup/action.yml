@@ -16,10 +16,7 @@ runs:
       with:
         neovim: true
         version: ${{ inputs.nvim }}
-    # Refuse installs without a mise.lock URL + checksum for this platform.
-    # Set here, not in mise.toml: there it also locks global config tools.
+    # mise-action adds --locked when mise.lock exists: URLs and checksums come from the lock
     - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
-      env:
-        MISE_LOCKED: "1"
       with:
         version: 2026.12.6

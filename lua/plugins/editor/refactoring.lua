@@ -143,7 +143,6 @@ return {
         },
     },
 
-    -- Structural search/replace (treesitter-aware, language-level patterns)
     {
         "cshuaimin/ssr.nvim",
         keys = {

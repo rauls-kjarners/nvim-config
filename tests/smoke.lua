@@ -1,6 +1,6 @@
 -- Headless smoke test: boots the full config, waits for VeryLazy (which `+qa` never
 -- reaches), then exercises keymaps, ftplugins and LSP wiring.
--- Run: nvim --headless -c "luafile tests/smoke.lua"   (exits non-zero on failure)
+-- Run: just smoke   (exits non-zero on failure)
 
 local failures = {} ---@type string[]
 
