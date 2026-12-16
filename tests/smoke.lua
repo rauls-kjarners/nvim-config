@@ -47,7 +47,7 @@ local function run()
     vim.cmd("normal k")
     check(vim.api.nvim_win_get_cursor(0)[1] == 2, "ergonomic keymaps not loaded (k moves down)")
     check(vim.fn.maparg("<C-j>", "n") == "<C-W>h", "window nav <C-j> not mapped")
-    check(vim.fn.maparg("<S-l>", "n"):find("bprev") ~= nil, "<S-l> not mapped to :bprev")
+    check(vim.fn.maparg("<S-Left>", "n"):find("bprev") ~= nil, "<S-Left> not mapped to :bprev")
 
     local root = vim.fn.tempname()
     vim.fn.mkdir(root, "p")

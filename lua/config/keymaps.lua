@@ -25,11 +25,11 @@ end, { expr = true, desc = "Escape, Clear hlsearch and Multicursors" })
 -- Window navigation
 require("config.nav").map_normal()
 
--- Buffer navigation (<S-l>=prev, <S-k>=next; replaces LazyVim defaults <S-h>/<S-l>)
+-- Buffer navigation (<S-Left>=prev, <S-Right>=next; replaces LazyVim defaults <S-h>/<S-l>)
 pcall(vim.keymap.del, "n", "<S-h>")
 pcall(vim.keymap.del, "n", "<S-l>")
-map("n", "<S-l>", "<cmd>bprev<cr>", { desc = "Prev Buffer" })
-map("n", "<S-k>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+map("n", "<S-Left>", "<cmd>bprev<cr>", { desc = "Prev Buffer" })
+map("n", "<S-Right>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 
 -- Terminal window navigation for non-snacks terminals (buffer-local, prevents interception)
 -- Note: Snacks terminal handles its own nav via opts.terminal.win.keys in snacks.lua
