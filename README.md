@@ -58,7 +58,7 @@ just fmt     # format with StyLua
 just hooks   # run `just check` as a pre-commit hook
 ```
 
-CI boots the plugin set pinned in `lazy-lock.json`; a weekly workflow opens a PR with plugin updates once the smoke test passes. Renovate keeps GitHub Actions and the mise toolchain (with `mise.lock` checksums) up to date.
+CI boots the plugin set pinned in `lazy-lock.json`; a weekly workflow opens a PR with plugin updates once the smoke test passes. Renovate keeps GitHub Actions and the mise toolchain (with `mise.lock` checksums) up to date. It merges non-major updates into `main` itself once a release is 3 days old and CI passes; major updates come as PRs.
 
 ## 💡 Philosophy
 
