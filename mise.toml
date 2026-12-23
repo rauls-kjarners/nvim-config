@@ -1,4 +1,4 @@
 [tools]
-just = "1.59.0"
+just = "1.60.0"
 stylua = "2.7.0"
 lua-language-server = "3.19.4"
