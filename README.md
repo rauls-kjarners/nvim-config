@@ -28,7 +28,6 @@ LSP servers, formatters, linters and the PHP debug adapter are installed by Maso
 
 - **Core:** `git`, `ripgrep`, `fd`, `lazygit`, `node`
 - **Compilers:** `gcc` / `make` (for tree-sitter parsers)
-- **Optional:** `php-lsp` on `PATH` (preferred over intelephense when present)
 
 Host-specific paths are overridable via environment:
 

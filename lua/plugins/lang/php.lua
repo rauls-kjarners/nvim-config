@@ -1,9 +1,9 @@
--- PHP: php-lsp (primary) or intelephense (fallback), Xdebug, PHPUnit via neotest.
+-- PHP: intelephense, Xdebug, PHPUnit via neotest.
 -- phpactor CLI only (after/ftplugin/php.lua)
 
 ---@type LazySpec
 return {
-    -- 1. LSP: php-lsp (primary), intelephense (fallback)
+    -- 1. LSP: intelephense
     {
         "neovim/nvim-lspconfig",
         opts = function(_, opts)
@@ -11,40 +11,32 @@ return {
             -- Explicitly disable LazyVim's default phpactor to stop Mason auto-install
             opts.servers.phpactor = { enabled = false }
 
-            if vim.fn.executable("php-lsp") == 1 then
-                -- Disable the LazyVim default intelephense
-                opts.servers.intelephense = { enabled = false }
-                -- Config ships with nvim-lspconfig (lsp/php_lsp.lua); not a Mason package
-                opts.servers.php_lsp = { mason = false }
-            else
-                -- intelephense: fallback if php-lsp is not present
-                opts.servers.intelephense = {
-                    enabled = true,
-                    settings = {
-                        intelephense = {
-                            environment = {
-                                phpVersion = "8.4",
-                                includePaths = {
-                                    "vendor/rector/rector/vendor/rector",
-                                    "var/cache/dev/Symfony/Config",
-                                },
+            opts.servers.intelephense = {
+                enabled = true,
+                settings = {
+                    intelephense = {
+                        environment = {
+                            phpVersion = "8.4",
+                            includePaths = {
+                                "vendor/rector/rector/vendor/rector",
+                                "var/cache/dev/Symfony/Config",
                             },
-                            files = {
-                                exclude = {
-                                    "**/.git",
-                                    "**/node_modules",
-                                    "**/vendor/**/{Tests,tests}",
-                                    "**/.history",
-                                    "**/vendor/**/vendor",
-                                    "**/var",
-                                    "**/build",
-                                    "**/public/bundles",
-                                },
+                        },
+                        files = {
+                            exclude = {
+                                "**/.git",
+                                "**/node_modules",
+                                "**/vendor/**/{Tests,tests}",
+                                "**/.history",
+                                "**/vendor/**/vendor",
+                                "**/var",
+                                "**/build",
+                                "**/public/bundles",
                             },
                         },
                     },
-                }
-            end
+                },
+            }
 
             -- Autocommand for LSP tweaks
             vim.api.nvim_create_autocmd("LspAttach", {
@@ -53,10 +45,6 @@ return {
                     local client = vim.lsp.get_client_by_id(args.data.client_id)
                     if not client then
                         return
-                    end
-                    -- Disable pull diagnostics for php-lsp to prevent duplicate push/pull diagnostics
-                    if client.name == "php_lsp" then
-                        client.server_capabilities.diagnosticProvider = nil
                     end
                     -- intelephense advertises formatting as false yet serves the request;
                     -- force it on so <leader>cf can format PHP on demand. Format-on-save

@@ -59,16 +59,7 @@ local function run()
     check(vim.bo.shiftwidth == 4, "php ftplugin shiftwidth ~= 4")
     check(vim.b.autoformat == false, "php autoformat not disabled")
     check(vim.fn.maparg("<leader>cM", "n") ~= "", "php <leader>cM not mapped")
-    check(
-        vim.lsp.is_enabled("php_lsp") or servers.intelephense.enabled == true,
-        "no PHP LSP configured"
-    )
-    if vim.fn.executable("php-lsp") == 1 then
-        local attached = vim.wait(15000, function()
-            return #vim.lsp.get_clients({ bufnr = 0, name = "php_lsp" }) > 0
-        end)
-        check(attached, "php_lsp did not attach")
-    end
+    check(servers.intelephense.enabled == true, "intelephense not enabled")
 
     open(root .. "/view.html.twig", { "{{ foo }}" })
     check(vim.bo.filetype == "twig", "twig filetype not detected")
